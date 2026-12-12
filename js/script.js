@@ -26,12 +26,31 @@
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // Close mobile menu after click on a link
+  // Menu links: close the mobile menu FIRST, then scroll to the block,
+  // leaving room for the sticky header. Otherwise the page scrolls while the
+  // open menu still makes the header taller; when the menu closes, the content
+  // jumps up and the block's heading ends up under the header.
   var menu = document.getElementById('menu');
-  document.querySelectorAll('#menu a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (menu.classList.contains('show')) {
+  var header = document.querySelector('.site-header');
+
+  function scrollToBlock(target, hash) {
+    var gap = 12;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - gap;
+    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    if (history.pushState) history.pushState(null, '', hash);
+  }
+
+  document.querySelectorAll('#menu a[href^="#"], a.navbar-brand[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var hash = a.getAttribute('href');
+      var target = hash.length > 1 ? document.querySelector(hash) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (menu.classList.contains('show') || menu.classList.contains('collapsing')) {
+        menu.addEventListener('hidden.bs.collapse', function () { scrollToBlock(target, hash); }, { once: true });
         bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      } else {
+        scrollToBlock(target, hash);
       }
     });
   });
