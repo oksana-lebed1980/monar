@@ -15,12 +15,14 @@
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
+      window.revealReady = true;
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
       });
     }, { threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   } else {
+    window.revealReady = true;
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
