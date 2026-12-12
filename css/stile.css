@@ -1,5 +1,7 @@
 :root{--bg:#f6f1ea;--paper:#fffaf4;--ink:#38252e;--muted:#70676b;--wine:#412330;--wine2:#6b4052;--rose:#a8737d;--champ:#c9a774;--line:#ded2c7;--shadow:0 26px 80px rgba(68,42,52,.13);
-  --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-link-color:var(--wine);--bs-link-hover-color:var(--wine2)}
+  --bs-body-bg:var(--bg);--bs-body-color:var(--ink);--bs-link-color:var(--wine);--bs-link-hover-color:var(--wine2);
+  /* Bootstrap 5.3 colours links from the -rgb variables; without them links stay blue */
+  --bs-link-color-rgb:65,35,48;--bs-link-hover-color-rgb:107,64,82}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden;
   background:radial-gradient(circle at 10% 8%,rgba(201,167,116,.15),transparent 25%),radial-gradient(circle at 90% 22%,rgba(168,115,125,.12),transparent 24%),var(--bg)}
@@ -135,6 +137,15 @@ footer{padding:42px 0 70px;border-top:1px solid rgba(65,35,48,.08)}
 .foot-btn:hover{background:#fff}
 .modal-content{border-radius:26px;background:#fffaf4;padding:10px}
 .modal-title{font-size:26px}.modal-body p{font-size:15px;color:#655b5f}
+
+/* links inside text: site colour, gold underline, arrow for going to a page */
+.fact a,.accordion-body a,.alert-soft a,.post-body a{color:var(--wine);font-weight:800;text-decoration:underline;text-decoration-color:rgba(201,167,116,.85);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.fact a:hover,.accordion-body a:hover,.alert-soft a:hover,.post-body a:hover{color:var(--wine2);text-decoration-color:var(--wine2)}
+.fact a[href^="http"]::after,.accordion-body a[href^="http"]::after,.post-body a[href^="http"]::after,
+.fact a[href$=".html"]::after,.accordion-body a[href$=".html"]::after,.post-body a[href$=".html"]::after{display:inline-block;margin-left:.3em;text-decoration:none;font-weight:700;transition:transform .2s}
+.fact a[href^="http"]::after,.accordion-body a[href^="http"]::after,.post-body a[href^="http"]::after{content:"↗"}
+.fact a[href$=".html"]::after,.accordion-body a[href$=".html"]::after,.post-body a[href$=".html"]::after{content:"→"}
+.fact a:hover::after,.accordion-body a:hover::after,.post-body a:hover::after{transform:translateX(2px)}
 
 /* reveal */
 /* content stays visible unless the script is running (html.js) */
